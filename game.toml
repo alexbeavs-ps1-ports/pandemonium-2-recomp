@@ -1,0 +1,59 @@
+# Autofilled by tools/new_project_layout/probe_disc.py from your legal dump.
+# Review before shipping. Runtime quirks / overlay seeds still need hand work.
+
+[game]
+name = "Pandemonium 2"
+id = "SLUS-00578"
+players = 1
+exe = "disc/Slus_005.78"
+disc = "disc/Pandemonium 2 (USA).cue"
+discs = ["disc/Pandemonium 2 (USA).cue"]
+disc_serials = ["SLUS-00578"]
+load_address = "0x80010000"
+entry_pc = "0x8001127C"
+text_size = "0x000AB000"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "Pandemonium 2 (USA).bin"
+cue_name = "Pandemonium 2 (USA).cue"
+boot_exe = "Slus_005.78"
+known_sizes = [341903184]
+known_md5 = [
+  "d78e8d2ac522b91693ad248f7dda5551",
+]
+known_sha1 = [
+  "18b38e14d21c8c04a51ebde84ff0ced2938e2180",
+]
+known_crc32 = [
+  "d2bd3672",
+]
+
+[recompiler]
+bios_config = "psxrecomp/bios/SCPH1001.toml"
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "generated"
+strict = true
+
+[runtime]
+openbios = false
+bios_hle = false
+window_title = "Pandemonium 2 Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 1
+required_disc_fp = "c69e3626c4c80ce11a8e758aba61bf992ffcc1be40f616eabf6a60477380dede"
